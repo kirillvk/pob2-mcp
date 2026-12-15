@@ -1,0 +1,5 @@
+Connect your MCP client over stdio with:
+
+  kubectl -n {{ .Release.Namespace }} exec -i pod/{{ include "pob2-mcp.fullname" . }}-0 -c pob2-mcp -- node /opt/pob2-mcp/build/index.js
+
+Do not allocate a TTY. Keep only one active writer per data volume.

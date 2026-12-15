@@ -1,0 +1,22 @@
+image:
+  repository: ghcr.io/kirillvk/pob2-mcp
+  pullPolicy: IfNotPresent
+  # Defaults to the packaged chart's appVersion (the image's SemVer tag).
+  tag: ""
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+persistence:
+  existingClaim: ""
+  storageClass: ""
+  size: 5Gi
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 1Gi
+nodeSelector: {}
+tolerations: []

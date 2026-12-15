@@ -61,6 +61,26 @@ Use one exec session per MCP connection. Keep only one active writer per `/data`
 volume: separate MCP processes do not coordinate writes. Save changes before
 disconnecting. Only load builds from trusted sources.
 
+### Kubernetes and OCI releases
+
+The chart deploys a single-replica StatefulSet for `kubectl exec` and retains its
+standalone data PVC. A headless Service provides pod identity; there is no HTTP
+listener, ingress, or additional RBAC. For `framework-k3s`, set
+`persistence.storageClass=longhorn` or set `persistence.existingClaim` to use
+an existing writable claim. Use `imagePullSecrets` if the image is private.
+
+```sh
+helm install pob2 oci://ghcr.io/kirillvk/charts/pob2-mcp \
+  --version <version> --set persistence.storageClass=longhorn
+```
+
+On `main`, Conventional Commits determine the next version: `feat` bumps the
+minor version, `fix`/`perf`/`revert` bump the patch version, and `!` or a
+`BREAKING CHANGE:` footer bumps the major version. Other commits do not publish.
+CI builds and tests the image, then publishes `ghcr.io/kirillvk/pob2-mcp:<version>`
+and the OCI chart above with the same version. It records `v<version>` in Git
+after both packages are verified. The chart defaults to that matching image tag.
+
 ## Register with Claude Code
 
 ```bash

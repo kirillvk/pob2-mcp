@@ -1,0 +1,6 @@
+apiVersion: v2
+name: pob2-mcp
+description: Stateful Path of Building 2 MCP over kubectl exec
+type: application
+version: 0.1.0
+appVersion: "0.2.2"
