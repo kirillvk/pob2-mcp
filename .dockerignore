@@ -1,0 +1,14 @@
+*
+!Dockerfile
+!package.json
+!pnpm-lock.yaml
+!tsconfig.json
+!pob-pin.json
+!scripts/
+scripts/*
+!scripts/fetch-pob.sh
+!src/
+!pob-api/
+!data/
+**/.env
+**/.env.*
