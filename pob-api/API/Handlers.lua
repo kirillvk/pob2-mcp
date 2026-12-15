@@ -259,6 +259,12 @@ handlers.load_build_xml = function(params)
 
   local name = params.name ~= nil and tostring(params.name) or 'API Build'
   local readGroups, grantedGroups = pcall(document_granted_groups, first)
+  -- PoB 0.26 initializes its export dropdowns before rebuilding the tree tab.
+  -- An earlier failed initialization can leave an empty spec list there;
+  -- discard that partial tree so the dropdowns wait for the new tab.
+  if _G.build and build.treeTab and build.treeTab.specList and not build.treeTab.specList[1] then
+    build.treeTab = nil
+  end
   launch.promptMsg = nil
   local popupsBefore = main.popups and #main.popups or 0
   _G.loadBuildFromXML(xml, name)

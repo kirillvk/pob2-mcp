@@ -508,7 +508,7 @@ function M.generate_query(params)
 
   local result
   gen.requesterContext = {}
-  gen.requesterCallback = function(_, queryJson, errMsg) result = { queryJson = queryJson, err = errMsg } end
+  gen.requesterCallback = function(_, filters, errMsg) result = { filters = filters, err = errMsg } end
   gen.calcContext = {}
   gen:StartQuery(slot, options)
   local co = gen.calcContext.co
@@ -549,7 +549,11 @@ function M.generate_query(params)
   gen:FinishQuery()
   if not result then fail('PoB\'s query generator produced no query for ' .. slotName) end
   if result.err then fail('PoB found no mods to search for in ' .. slotName) end
-  local query = dkjson.decode(result.queryJson)
+  -- PoB 0.26 passes just the filters table. Its own trade pane wraps that
+  -- table and adds the weighted sort before sending it to the POST endpoint.
+  local query = type(result.filters) == 'table'
+    and { query = result.filters, sort = { ['statgroup.0'] = 'desc' } }
+    or (type(result.filters) == 'string' and dkjson.decode(result.filters))
   if type(query) ~= 'table' then fail('PoB\'s query generator produced an unreadable query') end
   if excludeCorrupted then
     -- D-488: rares are never corrupted, so a link asks for uncorrupted listings (the trade site's option filter).

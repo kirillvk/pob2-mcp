@@ -96,7 +96,7 @@ engineDescribe('wire protocol v2, Lua side (C-2)', () => {
     expect(banner.ok).toBe(true);
     expect(banner.ready).toBe(true);
     expect(banner.version.apiVersion).toBe('2.0.0');
-    expect(banner.version.number).toBe('0.23.1');
+    expect(banner.version.number).toBe('0.26.0');
     expect(banner.version.number).toBe(PIN.version);
     expect(banner).not.toHaveProperty('id');
 
@@ -106,7 +106,7 @@ engineDescribe('wire protocol v2, Lua side (C-2)', () => {
     const replies = [await engine.next(), await engine.next(), await engine.next()];
     expect(replies.map((r) => r.id)).toEqual([7, 8, 9]);
     expect(replies[0]).toMatchObject({ id: 7, ok: true, pong: true });
-    expect(replies[1]).toMatchObject({ id: 8, ok: true, version: { apiVersion: '2.0.0', number: '0.23.1' } });
+    expect(replies[1]).toMatchObject({ id: 8, ok: true, version: { apiVersion: '2.0.0', number: '0.26.0' } });
     expect(replies[2]).toMatchObject({ id: 9, ok: true, pong: true });
   }, ENGINE_TIMEOUT);
 
@@ -212,6 +212,7 @@ engineDescribe('wire protocol v2, Lua side (C-2)', () => {
 
     // promptMsg is cleared before each load, so the next valid load succeeds.
     const after = await engine.request('load_build_xml', { xml: GOLDEN, name: 'AfterRaise' });
+    if (!after.ok) throw new Error(JSON.stringify(after));
     expect(after).toMatchObject({ ok: true, result: { name: 'AfterRaise' } });
     expect(await buildName(engine)).toBe('AfterRaise');
     const state = await engine.request('__test_state');

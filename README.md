@@ -6,7 +6,7 @@ Building's trade dialog does.
 
 - **The engine is PoB2 itself.** A headless `luajit` process runs an unmodified
   [PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) checkout,
-  pinned to release `v0.23.1` (`pob-pin.json`), through the small Lua bridge in `pob-api/`. Stats,
+  pinned to release `v0.26.0` (`pob-pin.json`), through the small Lua bridge in `pob-api/`. Stats,
   warnings and trade scores are the numbers PoB2 computes.
 - **Advice is PoB's.** `validate_build`, `analyze_defenses` and `get_build_issues` report PoB's own
   warning lines and comparisons of engine outputs (missing resistances, max hit taken against the
@@ -63,11 +63,16 @@ disconnecting. Only load builds from trusted sources.
 
 ### Kubernetes and OCI releases
 
-The chart deploys a single-replica StatefulSet for `kubectl exec` and retains its
-standalone data PVC. A headless Service provides pod identity; there is no HTTP
-listener, ingress, or additional RBAC. For `framework-k3s`, set
-`persistence.storageClass=longhorn` or set `persistence.existingClaim` to use
-an existing writable claim. Use `imagePullSecrets` if the image is private.
+The chart deploys a single-replica StatefulSet for `kubectl exec`. Its claim
+template creates `data-<statefulset-name>-0` and retains it on scale-down or
+deletion. There is no Service, ingress, listener, or additional RBAC. For
+`framework-k3s`, set `persistence.storageClass=longhorn`.
+Use `imagePullSecrets` if the image is private.
+
+If chart `0.3.0` is already installed, back up its standalone PVC. The
+StatefulSet must be recreated because its claim template and service name
+cannot be changed in place. Copy the old data to the generated claim before
+resuming builds.
 
 ```sh
 helm install pob2 oci://ghcr.io/kirillvk/charts/pob2-mcp \

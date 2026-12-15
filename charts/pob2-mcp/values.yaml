@@ -8,7 +8,6 @@ nameOverride: ""
 fullnameOverride: ""
 
 persistence:
-  existingClaim: ""
   storageClass: ""
   size: 5Gi
 

@@ -680,7 +680,8 @@ export const tradeQuerySchema = z
       })
       .passthrough(),
     sort: luaMap(z.string()),
-    engine: z.string(),
+    // PoB 0.26's weighted-search POST body no longer includes this field.
+    engine: z.string().optional(),
   })
   .passthrough();
 export type TradeQuery = z.infer<typeof tradeQuerySchema>;
