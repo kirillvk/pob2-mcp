@@ -35,8 +35,7 @@ spec:
           image: {{ printf "%s:%s" .Values.image.repository (default .Chart.AppVersion .Values.image.tag) | quote }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           # The MCP client starts Node with kubectl exec -i; no listener is needed.
-          command: ["/bin/sh", "-ec"]
-          args: ["mkdir -p /data/builds /data/guides /data/state; exec sleep infinity"]
+          args: ["sleep", "infinity"]
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

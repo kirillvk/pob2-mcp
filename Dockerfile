@@ -35,11 +35,13 @@ COPY --from=build /opt/pob2-mcp/build/ ./build/
 COPY --from=build /opt/pob2-mcp/vendor/ ./vendor/
 COPY pob-api/ ./pob-api/
 COPY data/ ./data/
+COPY --chmod=755 scripts/container-entrypoint.sh /usr/local/bin/pob2-entrypoint
 ENV NODE_ENV=production \
     POB_DIRECTORY=/data/builds \
     POB_GUIDES_DIRECTORY=/data/guides \
     XDG_STATE_HOME=/data/state \
     POE_TRADE_DISABLED=true
-RUN mkdir -p /data/builds /data/guides /data/state && chown -R node:node /data
+RUN install -d -o node -g node /data
 USER node
+ENTRYPOINT ["/usr/local/bin/pob2-entrypoint"]
 CMD ["node", "/opt/pob2-mcp/build/index.js"]

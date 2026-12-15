@@ -52,10 +52,11 @@ The container speaks MCP over stdin and stdout; launch it from an MCP client.
 Do not allocate a TTY. The image runs as UID/GID 1000, bundles the engine from
 `pob-pin.json`, and disables trade by default. Mount writable storage at `/data`
 for builds, guides, and state (`/data/builds`, `/data/guides`, `/data/state`).
+The image's entrypoint creates those directories after the volume is mounted.
 For a bind mount or Kubernetes PVC, make sure UID/GID 1000 can write to it.
 
-For `kubectl exec` transport, run the workload with an idle command such as
-`sleep infinity` and start the MCP process with
+For `kubectl exec` transport, keep the image entrypoint and pass `sleep infinity`
+as its arguments, then start the MCP process with
 `kubectl exec -i <pod> -c pob2 -- node /opt/pob2-mcp/build/index.js`.
 Use one exec session per MCP connection. Keep only one active writer per `/data`
 volume: separate MCP processes do not coordinate writes. Save changes before
